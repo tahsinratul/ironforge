@@ -1,22 +1,25 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="IRONFORGE - Gym Management Platform" width="100%" />
+# 💪 IRONFORGE
+
+### Gym Management Platform
+
+A full-stack platform to manage gym memberships, track workouts, handle payments, and streamline gym operations — all from one dashboard.
 
 <br />
 
-**Sell memberships online and run your gym from one dashboard.**
-
-[![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Neon](https://img.shields.io/badge/Neon_DB-Serverless-00E599?style=for-the-badge&logo=neon&logoColor=black)](https://neon.tech/)
-[![Stripe](https://img.shields.io/badge/Stripe-Checkout-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com/)
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?style=flat-square&logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Neon](https://img.shields.io/badge/Neon_DB-Serverless-00E599?style=flat-square&logo=neon&logoColor=black)
+![Stripe](https://img.shields.io/badge/Stripe-Checkout-635BFF?style=flat-square&logo=stripe&logoColor=white)
 
 </div>
 
-<br />
+---
 
 ## 💪 About
 
@@ -57,12 +60,21 @@ You need Node.js 20.9+, a [Neon](https://neon.tech/) database and a [Stripe](htt
 
 ```bash
 git clone https://github.com/tahsinratul/ironforge.git
+
 cd ironforge
+
 npm install
-cp .env.example .env      # fill in your keys
+
+cp .env.example .env
+
+# Fill in your environment variables
+
 npx prisma generate
+
 npx prisma db push
+
 npm run db:seed
+
 npm run dev
 ```
 
@@ -100,7 +112,7 @@ Copy the `whsec_...` value into `STRIPE_WEBHOOK_SECRET`, then pay with test card
 - 🐛 [Report an issue](https://github.com/tahsinratul/ironforge/issues)
 - 👤 [Author: tahsinratul](https://github.com/tahsinratul)
 
-<br />
+---
 
 <div align="center">
 
