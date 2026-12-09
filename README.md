@@ -1,72 +1,111 @@
-# IRONFORGE — Gym Management Platform
+<div align="center">
 
-A full-stack single-gym starter built with Next.js App Router, TypeScript, Tailwind CSS, Better Auth, Prisma, Neon PostgreSQL, Stripe Checkout, Motion/GSAP and React Three Fiber.
+<img src="assets/banner.svg" alt="IRONFORGE - Gym Management Platform" width="100%" />
 
-## Included
-- Public landing page and membership plans
-- Email/password registration and login (Better Auth)
-- Server-protected ADMIN, TRAINER and MEMBER dashboards
-- Admin: account/role management, membership plan creation, subscription/revenue overview
-- Trainer: member list and workout assignment
-- Member: membership status, workout list, attendance check-in/out
-- Stripe Checkout and signed webhook payment confirmation
-- 3D hero object, GSAP scroll reveals and responsive dark styling
+<br />
 
-## 1. Requirements
-Node.js 20.9+, npm, a Neon PostgreSQL database and a Stripe account (test mode is fine).
+**Sell memberships online and run your gym from one dashboard.**
 
-## 2. Install
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Neon](https://img.shields.io/badge/Neon_DB-Serverless-00E599?style=for-the-badge&logo=neon&logoColor=black)](https://neon.tech/)
+[![Stripe](https://img.shields.io/badge/Stripe-Checkout-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com/)
+
+</div>
+
+<br />
+
+## 💪 About
+
+**IRONFORGE** is a full-stack gym management platform for a single gym. Visitors browse membership plans and pay online, members track their workouts and attendance, trainers assign programs, and admins manage plans, roles and revenue.
+
+## ✨ Features
+
+|                          |                                                                         |
+| :----------------------- | :---------------------------------------------------------------------- |
+| 🏠 **Public site**       | Animated landing page and membership plans page                         |
+| 🔐 **Authentication**    | Email and password sign up and login. New accounts are always members   |
+| 🏋️ **Member dashboard**  | Membership status, assigned workouts, attendance check-in and check-out |
+| 🧑‍🏫 **Trainer dashboard** | View members and assign workout plans                                   |
+| 🛠️ **Admin dashboard**   | Manage user roles, create plans, see subscriptions and revenue          |
+| 💳 **Payments**          | Stripe Checkout with a signed webhook that activates the membership     |
+| 🛡️ **Role-based access** | Admin, trainer and member permissions enforced on the server            |
+
+## 🧰 Built With
+
+| Tool                                          | Used for                                       |
+| :-------------------------------------------- | :--------------------------------------------- |
+| [Next.js 15](https://nextjs.org/)             | App Router, server actions and API routes      |
+| [React 19](https://react.dev/)                | User interface                                 |
+| [TypeScript](https://www.typescriptlang.org/) | Type safety                                    |
+| [Tailwind CSS 4](https://tailwindcss.com/)    | Styling                                        |
+| [shadcn/ui](https://ui.shadcn.com/)           | Component setup                                |
+| [GSAP](https://gsap.com/)                     | Scroll animations                              |
+| [Better Auth](https://www.better-auth.com/)   | Authentication                                 |
+| [Prisma 7](https://www.prisma.io/)            | Database ORM                                   |
+| [PostgreSQL](https://www.postgresql.org/)     | Main relational database                       |
+| [Neon](https://neon.tech/)                    | Serverless hosting for the PostgreSQL database |
+| [Stripe](https://stripe.com/)                 | Payments and webhooks                          |
+| [Zod](https://zod.dev/)                       | Input validation                               |
+
+## 🚀 Quick Start
+
+You need Node.js 20.9+, a [Neon](https://neon.tech/) database and a [Stripe](https://stripe.com/) test account.
+
 ```bash
+git clone https://github.com/tahsinratul/ironforge.git
+cd ironforge
 npm install
-cp .env.example .env
-```
-Fill in `DATABASE_URL`, `DIRECT_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`, `STRIPE_SECRET_KEY`, and `STRIPE_WEBHOOK_SECRET`. Generate a secret with `openssl rand -base64 32`.
-
-Use Neon connection pooling for `DATABASE_URL` and the direct (unpooled) connection for `DIRECT_URL`. Both should use SSL.
-
-## 3. Database
-```bash
+cp .env.example .env      # fill in your keys
 npx prisma generate
 npx prisma db push
 npm run db:seed
+npm run dev
 ```
-`db:push` is convenient for a first local setup. For production schema history, use `npx prisma migrate dev --name init` during development and `npx prisma migrate deploy` in deployment.
 
-## 4. Create your first admin
-1. Start the app: `npm run dev`.
-2. Register an account at http://localhost:3000/register.
-3. In another terminal run:
+Open **http://localhost:3000**.
+
+<details>
+<summary><b>Make yourself an admin</b></summary>
+
+<br />
+
+Register an account, then run:
+
 ```bash
 npx tsx prisma/promote-user.ts your-email@example.com ADMIN
 ```
-Promote a second account to `TRAINER` with the same command and `TRAINER`. New signups are always MEMBER; users cannot select their own role.
 
-## 5. Stripe webhooks
-In Stripe Dashboard create a webhook endpoint:
-`https://YOUR_DOMAIN/api/stripe/webhook`
-Subscribe to `checkout.session.completed`. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
-For local testing install Stripe CLI and run:
+</details>
+
+<details>
+<summary><b>Test payments locally</b></summary>
+
+<br />
+
 ```bash
 stripe listen --forward-to localhost:3000/api/stripe/webhook
 ```
-Copy the CLI `whsec_...` value into `.env` and restart the app. Use Stripe test keys and test card `4242 4242 4242 4242` with any future expiry and CVC.
 
-**Currency note:** membership prices in the seed are stored in cents and checkout currently uses USD. Change the currency and display formatting deliberately if your gym will charge BDT; confirm Stripe account/currency availability first. The webhook currently activates a 30-day subscription; adjust it to use the selected plan's `durationDays` (recommended production enhancement) before launch.
+Copy the `whsec_...` value into `STRIPE_WEBHOOK_SECRET`, then pay with test card `4242 4242 4242 4242`.
 
-## 6. Run
-```bash
-npm run dev
-```
-Visit http://localhost:3000.
+</details>
 
-## Important production checklist
-- Configure a real email verification and password-reset delivery provider in Better Auth before accepting real customers.
-- Add rate limiting, CSRF/origin policy, audit logging and monitoring.
-- Restrict admin role changes to trusted staff; protect admin accounts with MFA.
-- Implement subscription expiry jobs, refunds, failed-payment handling, idempotent webhook event storage and Stripe customer portal if needed.
-- Validate membership expiry and active status for gym entry; attendance UI is a starter workflow, not a physical access-control system.
-- Add pagination/search and more granular trainer-to-member assignment rules for larger gyms.
-- Keep all secrets server-side; never expose Stripe secret or Better Auth secret through `NEXT_PUBLIC_` variables.
+## 🔗 Links
 
-## Notes
-The app uses the `@/` alias mapped to `src/`. shadcn/ui is configured in `components.json`; the included Button is a small local primitive so the starter runs without requiring generated component files. Add further shadcn components using `npx shadcn@latest add ...`.
+- 📦 [Repository](https://github.com/tahsinratul/ironforge)
+- 🐛 [Report an issue](https://github.com/tahsinratul/ironforge/issues)
+- 👤 [Author: tahsinratul](https://github.com/tahsinratul)
+
+<br />
+
+<div align="center">
+
+**Built with 💪 by [tahsinratul](https://github.com/tahsinratul)**
+
+If you like this project, give it a ⭐
+
+</div>
