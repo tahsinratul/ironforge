@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* =========================================
+   IRONFORGE THEME
+========================================= */
+
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+
+  /* Gym loader animation */
+  --animate-loading: loading 1.5s ease-in-out infinite;
+
+  @keyframes loading {
+    0% {
+      transform: translateX(-120%);
+    }
+
+    100% {
+      transform: translateX(350%);
+    }
+  }
+}
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, rgba(249, 115, 22, 0.08), transparent 42%),
+    #090909;
+
+  color: #f4f4f5;
+  font-family: var(--font-manrope), sans-serif;
+  margin: 0;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.field {
+  width: 100%;
+  border: 1px solid #333;
+  border-radius: 9px;
+  background: #111;
+  padding: 12px 14px;
+  color: white;
+  outline: none;
+  transition: border-color 200ms ease;
+}
+
+.field:focus {
+  border-color: #f97316;
+}
+
+/* =========================================
+   SELECTION
+========================================= */
+
+::selection {
+  background: #f97316;
+  color: #090909;
+}
+
+/* =========================================
+   SMOOTH SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f97316;
+}

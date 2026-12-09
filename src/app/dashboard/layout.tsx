@@ -1,0 +1,1 @@
+import { requireRole } from "@/lib/guards"; import { DashboardShell } from "@/components/dashboard-shell"; export default async function DashboardLayout({children}:{children:React.ReactNode}){const user=await requireRole("ADMIN","TRAINER","MEMBER");return <DashboardShell role={user.role} name={user.name}>{children}</DashboardShell>}
