@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowUpRight,
   Clock3,
@@ -66,7 +67,10 @@ const schedule = [
     day: "Tue",
     items: ["06:00 Olympic", "12:15 Mobility", "18:30 Conditioning"],
   },
-  { day: "Wed", items: ["05:30 Strength", "12:15 Engine", "18:00 Athletic"] },
+  {
+    day: "Wed",
+    items: ["05:30 Strength", "12:15 Engine", "18:00 Athletic"],
+  },
   {
     day: "Thu",
     items: ["06:00 Olympic", "12:15 Rebuild", "18:30 Hypertrophy"],
@@ -75,25 +79,37 @@ const schedule = [
     day: "Fri",
     items: ["05:30 Strength", "12:15 Team lift", "17:30 Conditioning"],
   },
-  { day: "Sat", items: ["08:00 Open platform", "10:00 Athletic"] },
-  { day: "Sun", items: ["09:00 Mobility", "11:00 Open gym"] },
+  {
+    day: "Sat",
+    items: ["08:00 Open platform", "10:00 Athletic"],
+  },
+  {
+    day: "Sun",
+    items: ["09:00 Mobility", "11:00 Open gym"],
+  },
 ];
 
 const coaches = [
   {
     name: "Maya Chen",
-    role: "Head of strength",
-    note: "Competition lifting and first-time barbell work.",
+    role: "Head of Strength",
+    note: "Strength training, weightlifting and athletic development.",
+    image:
+      "https://images.prismic.io/worldclass/aXnO5AIvOtkhCBPY_Olga.jpeg?auto=format%2Ccompress",
   },
   {
     name: "Andre Walsh",
-    role: "Athletic performance",
-    note: "Field sport, speed, and in-season maintenance.",
+    role: "Athletic Performance",
+    note: "Muscle development, strength and sports performance.",
+    image:
+      "https://assets.ekklo.com/ekklo/global/users/cb9e5df2-0794-4509-8916-bb758c268a31/establishment_photo/c215f7f2-3fae-46fb-a8fd-7d25e1f6ac62/upload_7483687134.jpg",
   },
   {
     name: "Lila Okonkwo",
-    role: "Rebuild & recovery",
-    note: "Returning athletes and long-term joint care.",
+    role: "Rebuild & Recovery",
+    note: "Fitness coaching, mobility and strength development.",
+    image:
+      "https://images.squarespace-cdn.com/content/v1/5fb5d037b982304b3140ad6e/7c2dc5ae-04db-4821-bd56-d4073d5acbb9/JAY05988.jpg?format=2500w",
   },
 ];
 
@@ -137,16 +153,10 @@ export default async function Home() {
 
   return (
     <main className="overflow-hidden">
-      {/* ================================== */}
-      {/* 01. NEW IRONFORGE HERO             */}
-      {/* ================================== */}
-
+      {/* 01. IRONFORGE HERO */}
       <HeroSection />
 
-      {/* ================================== */}
-      {/* 02. GYM STATISTICS                 */}
-      {/* ================================== */}
-
+      {/* 02. GYM STATISTICS */}
       <section className="border-b border-white/10 bg-[#0d0d0d]">
         <div className="mx-auto grid max-w-7xl grid-cols-2 md:grid-cols-4">
           {[
@@ -168,10 +178,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ================================== */}
-      {/* 03. TRAINING PROGRAMS              */}
-      {/* ================================== */}
-
+      {/* 03. TRAINING PROGRAMS */}
       <section id="programs" className="mx-auto max-w-7xl px-6 py-24">
         <GsapReveal>
           <div className="reveal-item mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -179,12 +186,10 @@ export default async function Home() {
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
                 Built for the work
               </p>
-
               <h2 className="font-display mt-4 text-5xl font-semibold uppercase leading-none md:text-7xl">
                 Train with <span className="text-orange-500">intention.</span>
               </h2>
             </div>
-
             <p className="max-w-sm text-zinc-400">
               Three ways onto the floor. Same iron, different emphasis. Your
               coach picks the lane with you.
@@ -198,15 +203,12 @@ export default async function Home() {
                 className="reveal-item rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition hover:-translate-y-1 hover:border-orange-500/50"
               >
                 <item.I className="text-orange-500" size={28} />
-
                 <p className="mt-10 font-display text-sm tracking-[0.25em] text-zinc-600">
                   {item.n}
                 </p>
-
                 <h3 className="font-display mt-2 text-3xl font-semibold uppercase">
                   {item.t}
                 </h3>
-
                 <p className="mt-3 leading-7 text-zinc-400">{item.d}</p>
               </article>
             ))}
@@ -214,10 +216,7 @@ export default async function Home() {
         </GsapReveal>
       </section>
 
-      {/* ================================== */}
-      {/* 04. WORKOUT LIBRARY - DATABASE     */}
-      {/* ================================== */}
-
+      {/* 04. WORKOUT LIBRARY */}
       <section
         id="library"
         className="border-y border-white/10 bg-[#101010] py-24"
@@ -228,12 +227,10 @@ export default async function Home() {
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
                 From the database
               </p>
-
               <h2 className="font-display mt-4 text-5xl font-semibold uppercase leading-none md:text-7xl">
                 The <span className="text-orange-500">library.</span>
               </h2>
             </div>
-
             <p className="flex max-w-sm items-start gap-3 text-zinc-400">
               <Dumbbell className="mt-1 shrink-0 text-orange-500" size={18} />
               Template sessions coaches assign. Every movement below is stored
@@ -261,6 +258,7 @@ export default async function Home() {
                       {plan.exercises.length}
                     </span>
                   </div>
+
                   <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {plan.exercises.map((exercise) => (
                       <li
@@ -269,12 +267,15 @@ export default async function Home() {
                       >
                         <div className="relative aspect-[3/2]">
                           <ExerciseArt name={exercise.name} />
+
                           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent px-3.5 pb-3 pt-10">
                             <p className="text-sm font-semibold leading-5 text-white">
                               {exercise.name}
                             </p>
                             <p className="mt-1 flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.16em]">
-                              <span className="text-zinc-400">{exercise.notes}</span>
+                              <span className="text-zinc-400">
+                                {exercise.notes}
+                              </span>
                               <span className="font-display text-sm tracking-wide text-orange-400">
                                 {exercise.sets} × {exercise.reps}
                               </span>
@@ -296,10 +297,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ================================== */}
-      {/* 05. GYM FLOOR                      */}
-      {/* ================================== */}
-
+      {/* 05. GYM FLOOR */}
       <section id="floor" className="mx-auto max-w-7xl px-6 py-24">
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
           The room
@@ -315,11 +313,9 @@ export default async function Home() {
               <p className="font-display text-sm tracking-[0.25em] text-zinc-600">
                 0{index + 1}
               </p>
-
               <h3 className="font-display mt-4 text-3xl font-semibold uppercase">
                 {item.t}
               </h3>
-
               <p className="mt-3 max-w-md leading-7 text-zinc-400">{item.d}</p>
             </article>
           ))}
@@ -348,19 +344,14 @@ export default async function Home() {
               className="rounded-3xl border border-white/10 p-6"
             >
               <item.I className="text-orange-500" size={22} />
-
               <h3 className="mt-5 text-lg font-semibold">{item.t}</h3>
-
               <p className="mt-2 text-sm leading-6 text-zinc-500">{item.d}</p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* ================================== */}
-      {/* 06. WEEKLY SCHEDULE                */}
-      {/* ================================== */}
-
+      {/* 06. WEEKLY SCHEDULE */}
       <section
         id="schedule"
         className="border-y border-white/10 bg-[#101010] py-24"
@@ -371,12 +362,10 @@ export default async function Home() {
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
                 This week
               </p>
-
               <h2 className="font-display mt-4 text-5xl font-semibold uppercase leading-none md:text-7xl">
                 The <span className="text-orange-500">schedule.</span>
               </h2>
             </div>
-
             <p className="max-w-sm text-sm leading-6 text-zinc-500">
               Open gym runs alongside classes. Members can drop in; coached
               hours are marked below.
@@ -392,7 +381,6 @@ export default async function Home() {
                 <p className="font-display text-xl font-semibold uppercase text-orange-400">
                   {day.day}
                 </p>
-
                 <ul className="mt-4 space-y-3 text-sm text-zinc-300">
                   {day.items.map((item) => (
                     <li
@@ -409,10 +397,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ================================== */}
-      {/* 07. COACHES                        */}
-      {/* ================================== */}
-
+      {/* 07. COACHES */}
       <section id="coaches" className="mx-auto max-w-7xl px-6 py-24">
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
           On the floor
@@ -422,40 +407,49 @@ export default async function Home() {
           Coaches who <span className="text-orange-500">stay.</span>
         </h2>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        {/* Coach Cards */}
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
           {coaches.map((coach) => (
             <article
               key={coach.name}
-              className="rounded-3xl border border-white/10 p-7"
+              className="group overflow-hidden rounded-3xl border border-white/10 bg-[#101010] transition-all duration-500 hover:-translate-y-2 hover:border-orange-500/50"
             >
-              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-orange-500 font-display text-xl font-semibold text-black">
-                {coach.name
-                  .split(" ")
-                  .map((part) => part[0])
-                  .join("")}
+              {/* Coach Image */}
+              <div className="relative h-72 overflow-hidden">
+                <Image
+                  src={coach.image}
+                  alt={`${coach.name} - ${coach.role}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+
+                {/* Image Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               </div>
 
-              <h3 className="mt-6 text-2xl font-semibold">{coach.name}</h3>
+              {/* Coach Information */}
+              <div className="p-7">
+                <h3 className="text-2xl font-semibold">{coach.name}</h3>
 
-              <p className="mt-1 text-sm font-semibold uppercase tracking-[0.18em] text-orange-400">
-                {coach.role}
-              </p>
+                <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-orange-400">
+                  {coach.role}
+                </p>
 
-              <p className="mt-4 leading-7 text-zinc-400">{coach.note}</p>
+                <p className="mt-4 leading-7 text-zinc-400">{coach.note}</p>
+              </div>
             </article>
           ))}
         </div>
 
         {/* Testimonials */}
-
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
           {quotes.map((quote) => (
             <blockquote
               key={quote.n}
               className="rounded-3xl bg-white/[0.03] p-7"
             >
               <p className="leading-7 text-zinc-300">“{quote.q}”</p>
-
               <footer className="mt-6 text-sm font-semibold text-orange-400">
                 {quote.n}
               </footer>
@@ -463,13 +457,10 @@ export default async function Home() {
           ))}
         </div>
 
-        {/* ================================== */}
-        {/* 08. MEMBERSHIP CTA                 */}
-        {/* ================================== */}
-
+        {/* 08. MEMBERSHIP CTA */}
         <div
           id="join"
-          className="mt-4 flex flex-col items-start justify-between gap-8 rounded-[2rem] border border-orange-500/30 bg-gradient-to-br from-orange-500/15 to-transparent p-8 md:flex-row md:items-end md:p-12"
+          className="mt-8 flex flex-col items-start justify-between gap-8 rounded-[2rem] border border-orange-500/30 bg-gradient-to-br from-orange-500/15 to-transparent p-8 md:flex-row md:items-end md:p-12"
         >
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
