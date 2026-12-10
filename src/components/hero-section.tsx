@@ -196,7 +196,7 @@ export function HeroSection() {
 
         {/* BOTTOM FOOTER */}
 
-        <footer className="absolute bottom-0 left-0 z-30 flex min-h-[65px] w-full items-center justify-between border-t border-white/[0.07] bg-black/20 px-[5%] py-3 min-[400px]:min-h-[70px] sm:min-h-[85px] sm:px-[3%] sm:py-4">
+        <footer className="absolute bottom-0 left-0 z-30 flex min-h-[65px] w-full items-center justify-between bg-black/20 px-[5%] py-3 min-[400px]:min-h-[70px] sm:min-h-[85px] sm:px-[3%] sm:py-4">
           <div className="flex flex-col gap-1.5 sm:gap-2">
             <span className="text-[9px] font-black text-orange-500 min-[400px]:text-[10px] sm:text-sm">
               JOIN THE MOVEMENT
